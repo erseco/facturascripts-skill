@@ -200,7 +200,8 @@ make down / make clean       # parar / parar + borrar volumenes
 ## 2. Playground en el navegador: `facturascripts-playground`
 
 Ejecuta una instancia completa de FacturaScripts **dentro del navegador** con
-WebAssembly (`@php-wasm/web`) y SQLite, sin servidor. El core se monta readonly y
+WebAssembly (`@php-wasm/web`), sin servidor. Usa el motor MySQL de FacturaScripts
+sobre un fichero SQLite, gracias a `erseco/mysql-shim`. El core se monta readonly y
 el estado mutable vive en IndexedDB. Instancia publica:
 **https://erseco.github.io/facturascripts-playground/**
 
@@ -292,9 +293,9 @@ git clone https://github.com/erseco/facturascripts-playground.git
 cd facturascripts-playground && make up   # http://localhost:8085 (admin/admin)
 ```
 
-`make bundle` clona FacturaScripts (por defecto `erseco/facturascripts`, rama
-`feature/add-sqlite-support`), ejecuta Composer y genera el bundle readonly. Se puede
-apuntar a otro fork con `FS_REF=... FS_REF_BRANCH=... make bundle`.
+`make bundle` descarga el ZIP oficial de la ultima version estable y genera el bundle
+readonly. Con `FS_CHANNEL=dev make bundle` usa la rama `master` de
+`NeoRazorX/facturascripts`, y se puede apuntar a otro repositorio con `FS_REF=... FS_REF_BRANCH=... make bundle`.
 
 ### 2.6 En que se puede mejorar el playground
 
